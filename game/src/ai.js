@@ -14,7 +14,7 @@ export function updateAI(s,dt,audio){
  if((!owner||owner.team!==p.team)&&p===nearest){tx=b.x+b.vx*.12;ty=b.y+b.vy*.12;pace=130;sprint=distance(p,b)>95;}
  else if(owner&&owner.team===p.team){tx=clamp(owner.x+dir*(p.i===3?165:70+35*p.i),P.left+75,P.right-75);ty=[0,255,596,405,560][p.i]+Math.sin(s.time*.8+p.i)*24;p.call=distance(p,owner)>100&&distance(p,owner)<350;pace=115;}
  else{const mark=s.players.filter(q=>q.team!==p.team&&q.i!==0)[p.i-1];tx=mark.x-dir*55;ty=mark.y+(P.cy-mark.y)*.15;pace=108;}}
- const dx=tx-p.x,dy=ty-p.y,l=Math.hypot(dx,dy);movePlayer(p,l>6?dx/l:0,l>6?dy/l:0,pace,dt,sprint&&p.stamina>.25);
+ const dx=tx-p.x,dy=ty-p.y,l=Math.hypot(dx,dy);movePlayer(p,l>6?dx/l:0,l>6?dy/l:0,pace*(p.team?1+s.round*.055:1),dt,sprint&&p.stamina>.25);
  }
- if(owner&&b.owner===owner&&owner.cooldown===0){const tackler=s.players.find(p=>p.team!==owner.team&&p.i!==0&&distance(p,owner)<23);if(tackler){b.owner=tackler;b.last=tackler;tackler.cooldown=.6;if(tackler.team===0)s.controlled=s.players.indexOf(tackler);audio.pass();}}
+ if(owner&&b.owner===owner&&owner.cooldown===0){const tackler=s.players.find(p=>p.team!==owner.team&&p.i!==0&&distance(p,owner)<23);if(tackler){s.stats[tackler.team].tackles++;s.momentum=Math.max(-1,Math.min(1,s.momentum+(tackler.team?-.1:.1)));b.owner=tackler;b.last=tackler;tackler.cooldown=.6;if(tackler.team===0)s.controlled=s.players.indexOf(tackler);audio.pass();}}
 }

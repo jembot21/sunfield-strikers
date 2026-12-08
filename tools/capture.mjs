@@ -12,7 +12,7 @@ try{
   await page.goto(`http://localhost:8123/${shot.query}`);
   await page.waitForFunction(()=>window.__shotReady);
   const path=`screenshots/${shot.name}`;
-  await page.screenshot({path,type:'jpeg',quality:88});
+  await page.screenshot({path,type:'jpeg',quality:85});
   if(statSync(path).size>262144)throw Error(`${path} exceeds 256 KiB`);
   console.log(path);
  }

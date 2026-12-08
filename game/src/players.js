@@ -1,9 +1,9 @@
 import {P,TEAMS,clamp} from './config.js';
-export function createPlayers(){return TEAMS.flatMap((t,team)=>t.names.map((name,i)=>({team,i,name,number:[1,4,6,9,11][i],x:0,y:0,vx:0,vy:0,angle:team?Math.PI:0,stamina:1,cooldown:0,dive:0,call:false})));}
+export function createPlayers(){return TEAMS.flatMap((t,team)=>t.names.map((name,i)=>({team,i,name,rating:t.ratings[i],number:[1,4,6,8,9][i],goals:0,x:0,y:0,vx:0,vy:0,angle:team?Math.PI:0,stamina:1,cooldown:0,dive:0,call:false})));}
 export function formation(s,kickTeam=0){
  const points=[[168,432],[376,310],[370,553],[584,432],[507,610]];
  for(const p of s.players){const [x,y]=points[p.i];p.x=p.team?1280-x:x;p.y=y;p.vx=p.vy=0;p.angle=p.team?Math.PI:0;}
- const k=s.players.find(p=>p.team===kickTeam&&p.i===3);k.x=640+(kickTeam?20:-20);k.y=432;s.controlled=3;s.ball.x=640;s.ball.y=432;s.ball.owner=k;s.ball.vx=s.ball.vy=s.ball.z=s.ball.vz=0;s.ball.trail=[];
+ const k=s.players.find(p=>p.team===kickTeam&&p.i===3);k.x=640+(kickTeam?20:-20);k.y=432;s.controlled=3;s.ball.x=640;s.ball.y=432;s.ball.owner=k;s.ball.vx=s.ball.vy=s.ball.z=s.ball.vz=0;s.ball.trail=[];s.ball.shot=false;s.ball.shotInfo=null;s.ball.last=null;
 }
 export function lineUpForFullTime(s){
  s.ball.owner=null;s.ball.x=640;s.ball.y=432;s.ball.z=0;s.ball.trail=[];

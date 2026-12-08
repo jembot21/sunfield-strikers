@@ -71,5 +71,5 @@ for op,*args in json.load(open(sys.argv[1])):
         elif state['textAlign']=='right':x-=ext.advance
         source('fillStyle');call('move_to',x,y);bind('show_text',None,ptr,C.c_char_p)(ctx,encoded)
 bind('surface_write_to_png',integer,ptr,C.c_char_p)(surface,b'/tmp/sunfield-preview.png')
-Image.open('/tmp/sunfield-preview.png').convert('RGB').save(sys.argv[2],quality=88)
+Image.open('/tmp/sunfield-preview.png').convert('RGB').save(sys.argv[2],quality=85,optimize=True)
 print(sys.argv[2])
