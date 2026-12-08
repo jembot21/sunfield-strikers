@@ -1,6 +1,10 @@
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/jembot21/sunfield-strikers/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/jembot21/sunfield-strikers/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+
 # Sunfield Strikers
 
-An original five-a-side soccer game at Sunfield Common. Lead amber Sunfield against teal Grove through two 90-second halves. Work passing lanes, send runners into space, and finish with a rising shot. Both goals stay in view throughout the match.
+An original five-a-side soccer game at Sunfield Common. Lead amber Sunfield against teal Grove through two 90-second halves. Work passing lanes, send runners into space, and finish with a rising shot. Both goals stay in view throughout the match. Built for the [make.fun “Make the best soccer game” bounty](https://make.fun/bounty/best-soccer-game-20261207-1600).
 
 Run `node serve.ts --port 8123`, open `http://localhost:8123`, and press Enter.
 
