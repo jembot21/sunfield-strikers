@@ -1,0 +1,7 @@
+// Synthesized locally. No audio context exists before a real gesture.
+export function createAudio(){
+ let ctx,master;
+ function tone(f,d=.15,v=.1,type='sine',end=50){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(end,ctx.currentTime+d);g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(g).connect(master);o.start();o.stop(ctx.currentTime+d);}
+ function noise(duration,volume,loop=false){if(!ctx)return;const b=ctx.createBuffer(1,ctx.sampleRate*duration,ctx.sampleRate),data=b.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1);const s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();s.buffer=b;s.loop=loop;f.type='lowpass';f.frequency.value=850;g.gain.setValueAtTime(volume,ctx.currentTime);if(!loop)g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);s.connect(f).connect(g).connect(master);s.start();}
+ return {unlock(){if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);noise(3,.035,true);}if(ctx.state==='suspended')ctx.resume();},kick(){tone(130,.16,.24);},pass(){tone(240,.08,.14);},whistle(){tone(2400,.55,.08,'sine',2900);},cheer(){noise(3.5,.7);tone(340,.7,.07,'triangle',600);},mute(){if(master)master.gain.value=master.gain.value?0:.55;}};
+}

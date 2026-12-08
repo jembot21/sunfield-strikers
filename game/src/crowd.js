@@ -1,0 +1,10 @@
+import {randomSeed} from './config.js';
+export function createCrowd(seed){const r=randomSeed(seed),fans=[];const colors=['#efbd56','#d5dfbb','#3ea994','#d67f5b','#719ea2','#ebd2a4'];for(let row=0;row<3;row++)for(let j=0;j<88;j++){fans.push({x:32+j*14,y:111+row*11,color:colors[Math.floor(r()*6)],phase:r()*7});fans.push({x:32+j*14,y:731+row*11,color:colors[Math.floor(r()*6)],phase:r()*7});}for(let row=0;row<3;row++)for(let j=0;j<47;j++)for(const side of [0,1])fans.push({x:25+row*15+side*1180,y:166+j*11,color:colors[Math.floor(r()*6)],phase:r()*7});return fans;}
+export function drawCrowd(c,fans,time,celebrate){
+ c.fillStyle='#203b34';c.fillRect(17,102,1246,39);c.fillRect(17,723,1246,40);c.fillRect(15,145,60,573);c.fillRect(1205,145,60,573);
+ for(const f of fans){const jump=Math.sin(time*(celebrate?15:2)+f.phase)*(celebrate?7:1);c.fillStyle='#102d29';c.fillRect(f.x-3,f.y+4,7,5);c.fillStyle=f.color;c.beginPath();c.arc(f.x,f.y+jump,3,0,7);c.fill();if(celebrate){c.strokeStyle=f.color;c.lineWidth=2;c.beginPath();c.moveTo(f.x-5,f.y+jump-5);c.lineTo(f.x,f.y+jump+3);c.lineTo(f.x+6,f.y+jump-7);c.stroke();}}
+ // Painted advertising boards are original ground signage.
+ for(const [x,w,label,color] of [[155,218,'SUNFIELD SOCIAL CLUB','#f1c568'],[387,180,'THE BEAUTIFUL LITTLE GAME','#d6dfbd'],[694,180,'FIVE A SIDE. ALL HEART.','#d6dfbd'],[890,235,'GROVE • GROW TOGETHER','#76c6ad']]){c.fillStyle=color;c.fillRect(x,145,w,16);c.fillStyle='#244a40';c.font='bold 9px Arial';c.textAlign='center';c.fillText(label,x+w/2,157);}
+ c.fillStyle='#183d35';c.fillRect(429,733,422,19);c.fillStyle='#ddcc9b';c.font='bold 10px Arial';c.textAlign='center';c.fillText('S U N F I E L D   C O M M O N    /    E S T .  2 0 2 6',640,746);
+}
+export function drawConfetti(c,time,seed){const r=randomSeed(seed+90);for(let i=0;i<170;i++){const x=r()*1280,y=(r()*800+time*45)%800;c.save();c.translate(x,y);c.rotate(r()*7+time);c.fillStyle=['#ffe17b','#6ee5cd','#fff3ce','#f79c71'][i%4];c.fillRect(-2,-4,4,9);c.restore();}}

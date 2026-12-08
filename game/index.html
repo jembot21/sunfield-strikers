@@ -1,19 +1,4 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-</style>
-</head>
-<body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f2d"><link rel="icon" href="data:,"><title>Sunfield Strikers</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#102f2d;display:grid;place-items:center}canvas{width:min(100vw,160vh);height:min(100vh,62.5vw);display:block}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head>
+<body><canvas aria-label="Sunfield Strikers. Five-a-side soccer. Press Enter to play. WASD or arrows move, X passes, Z shoots, Shift sprints, Tab switches player."></canvas><p id="status" role="status" aria-live="polite"></p><script type="module" src="./src/main.js"></script></body></html>
